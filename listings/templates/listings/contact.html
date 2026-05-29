@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="justify-content: center;padding :12px;">
+    <h1> Contactez-nous </h1>
+    <p> Nous sommes là pour vous aider </p>
+    <form method= "post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button method="submit" class="btn btn-primary" >Envoyer</button>
+    
+    </form>
+</div>
+
+{% endblock %}
+

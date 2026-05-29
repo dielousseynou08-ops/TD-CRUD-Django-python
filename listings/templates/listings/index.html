@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+    <h1> Merchex, votre site de vente préférer </h1>
+    <div class="card" style= "padding : 12px; margin-top: 10px;">
+         {% for band in bands %}
+        <h1 class="card-header"><a href="{% url 'detail' band.id %}" style= "text-decoration: none;">{{ band.name }}</a></h1>
+
+        <div class="card-body">
+            <h3 class="card-title"><li style="list-style-type : none;">Genre : {{ band.genre }}</li></h3>
+            <p class="card-text">{{ band.biography|truncatechars:200 }}</p>
+            <a href="{{band.official_homepage}}" class="btn btn-outline-primary">{{band.official_homepage}}</a>
+            <a href="{% url 'b_update' band.id  %}" class="btn btn-primary">Modifier</a>
+            <a href="{% url 'delete' band.id  %}" class="btn btn-danger">Supprimer</a>
+        </div>
+         {% empty %}
+        <h1> Votre liste est vide ! </h1>
+
+        {% endfor %}
+
+    </div>
+
+        
+       
+{% endblock %}

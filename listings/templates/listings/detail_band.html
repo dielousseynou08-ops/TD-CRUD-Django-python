@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<center>
+    <div class="card" style="width: 50rem; margin-top: 10px;">
+        <div class="card-header">
+           <h1> Nom du groupe : {{band.name}}</h1>
+        </div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><h1> Genre de musique : {{band.genre}}</h1></li>
+            <li class="list-group-item">{{band.biography}}</li>
+            <li class="list-group-item"><h2>Année de création : {{band.year_formed}}</h2></li>
+            <li class="list-group-item"><h2>Active : {{band.active|yesno }}</h2></li>
+            <li class="list-group-item">Site : {{band.official_homepage}}</li>
+            <li>
+                <a href="{% url 'b_update' band.id  %}" class="btn btn-primary">Modifier</a>
+                <a href="{% url 'delete' band.id  %}" class="btn btn-danger">Supprimer</a>
+            </li>
+
+
+        </ul>
+    </div>
+</center>
+
+
+{% endblock %}

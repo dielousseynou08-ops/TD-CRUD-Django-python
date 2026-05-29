@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+    <h1> Votre liste de groupe par catégorie !</h1>
+    <div class="card" style= "padding : 12px; margin-top: 10px;">
+         {% for band in listings %}
+        <h1 class="card-header"><a href="{% url 'detail' band.id %}" style= "text-decoration: none;">{{ band.band }}</a></h1>
+
+        <div class="card-body">
+            <h3 class="card-title"><li style="list-style-type : none;">Genre : {{ band.year }}</li></h3>
+            <p class="card-text">{{ band.description }}</p>
+            <a href="" class="btn btn-outline-primary">{{band.type}}</a>
+            <a href="" class="btn btn-primary">{{band.sold|yesno}}</a>
+        </div>
+         {% empty %}
+        <h1> Votre liste est vide ! </h1>
+
+        {% endfor %}
+
+    </div>
+
+        
+       
+{% endblock %}
+
+
